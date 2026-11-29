@@ -49,11 +49,12 @@ Parallelism may be across implementation, tests, documentation, design review, o
 
 ## 4. Verify continuously
 
-Verification should begin as soon as a work item has a testable result, subject to the [Implementation-First Execution](implementation-first-execution.md) workflow for coherent implementation batches.
+Verification timing follows the [Implementation-First Execution](implementation-first-execution.md) workflow. For a planned multi-item list, complete implementation of the list before formal verification, then verify its items sequentially in the declared order.
 
 - Define checks from acceptance criteria and regression risk before implementation.
 - Run focused checks when they are needed to resolve a design question, contain material risk, or validate a genuinely independent workstream.
-- When implementation-first batching is appropriate, consolidate routine checks and run them after the unblocked implementation batch; do not repeatedly interrupt the batch with low-value test runs.
+- When implementation-first batching is appropriate, defer routine formal verification until all in-scope items in the current list are implemented. Then enforce the per-item pass/revise/approval gate in list order; do not parallelize formal verification of items within that same ordered list.
+- Run early diagnostic or risk-containment checks when necessary. These checks do not count as formal item approval. Independent workstreams may still progress in parallel when their dependencies, ownership, and verification boundaries are genuinely independent.
 - Complete all applicable verification before marking a workstream ready for review or integration.
 - Start PR review and CI as soon as a PR is ready; do not wait for every workstream to finish.
 - Isolate mutable test databases, fixtures, ports, temporary paths, queues, and external test resources when checks run concurrently.
