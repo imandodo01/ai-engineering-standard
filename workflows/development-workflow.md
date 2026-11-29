@@ -16,7 +16,7 @@ Classify by **risk, impact, uncertainty, and coordination complexity**, not by l
 |---|---|---|
 | **T1 — Routine** | Clear, isolated, low-impact change with little uncertainty | Inspect the relevant area, implement directly, perform focused verification, and review the diff. |
 | **T2 — Standard** | Normal behavior change across a bounded feature or a few related components | Define observable acceptance criteria, inspect affected paths, implement a coherent unit, run focused tests, and review the diff. |
-| **T3 — Complex** | Multiple components or dependencies, significant uncertainty, integration work, or several deliverables | Plan the outcome, map dependencies, define coherent implementation batches, consolidate routine verification per batch, and perform relevant regression/integration checks. |
+| **T3 — Complex** | Multiple components or dependencies, significant uncertainty, integration work, or several deliverables | Plan the outcome, map dependencies, implement all items in each planned list before formal verification, verify items sequentially with revision/approval gates, then perform relevant regression/integration checks. |
 | **T4 — Critical** | Security, authorization, sensitive/financial data, data integrity, destructive operations, production, or other high-impact boundaries | Apply explicit risk controls, required approvals, and targeted security/data/rollback/negative-path verification. Split work as small as risk requires. |
 
 Use the lightest applicable process; classification selects guidance, it does not waive project requirements or mandatory Git, testing, security, or approval gates.
@@ -57,7 +57,7 @@ Do not load every workflow by default. Apply a specialized workflow only when it
 ## 5. Implement
 - Apply [Lean Engineering Practices](../standards/lean-engineering-practices.md) throughout implementation: establish the actual need, reuse existing project or platform capabilities, choose the smallest complete solution, and avoid speculative layers or dependencies. Before changing shared behavior or contracts, inspect callers and downstream consumers and update affected tests, fixtures, documentation, and integrations. Prefer deleting demonstrably unnecessary code over adding replacement abstractions, but keep cleanup within the task scope.
 
-For a coherent implementation batch where routine test execution would fragment progress, apply [Implementation-First Execution](implementation-first-execution.md): implement the related, unblocked work in the batch first, then run consolidated verification for that batch. Size the batch by dependencies, acceptance criteria, and risk—not by arbitrary file count. This changes sequencing, not the requirement to verify before claiming technical completion, merge, or release. Bring checks forward when needed to resolve a material design question or contain a high risk.
+For a planned multi-item list where routine test execution would fragment progress, apply [Implementation-First Execution](implementation-first-execution.md): implement every in-scope item in the current list before beginning formal verification. Size the list by dependencies, acceptance criteria, and risk—not by arbitrary file count. Formal verification then proceeds item by item in the declared order; revise and re-verify the current item until it passes and is approved before advancing. Bring checks forward when needed to resolve a material design question or contain a high risk; early checks do not replace the formal item-level gate.
 
 - Keep changes within scope.
 - Reuse existing abstractions and UI patterns.
@@ -72,6 +72,19 @@ For a coherent implementation batch where routine test execution would fragment 
 - For work that moves between environments, maintain one active writer per branch and transfer ownership explicitly; never assume two local branches with the same name are synchronized.
 
 ## 6. Verify
+
+### Sequential item verification gate
+
+For a planned list containing multiple items, use the sequence defined in [Implementation-First Execution](implementation-first-execution.md):
+
+1. Confirm implementation is complete for every in-scope item in the current list before formal verification begins.
+2. Verify the first item in the declared order against its own acceptance criteria and required checks.
+3. If the item fails, revise it and repeat the affected verification until it passes and receives explicit item-level approval.
+4. Do not begin formal verification of the next item until the current item is approved.
+5. Continue in order until every item has passed.
+6. Run the required combined regression/integration checks after all item-level gates pass. Reopen only items affected by any regression found.
+
+This item-level approval records technical verification, not necessarily user/domain acceptance. Keep the canonical Implementation, Verification, and Acceptance dimensions separate. Early risk-driven checks are allowed, but do not count as formal approval or bypass the ordered gate. Risk-critical work may require smaller lists or earlier mandatory checks; this workflow never delays a check needed to prevent material harm.
 
 ### Pre-PR readiness gate
 
