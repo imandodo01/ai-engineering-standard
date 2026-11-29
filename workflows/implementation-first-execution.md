@@ -8,7 +8,7 @@ This workflow separates implementation progress from confirmation gathering and 
 
 ## Core rule
 
-**Implement a coherent, bounded batch of related work first; then run consolidated verification for that batch.** Record material decisions that remain open, and keep work dependent on those decisions isolated.
+**For a planned multi-item list, complete implementation of every in-scope item in that list before beginning formal verification. Then verify items one at a time in their declared order; revise and re-verify the current item until it passes and is approved before moving to the next item.** Record material decisions that remain open, and keep work dependent on those decisions isolated.
 
 A pending confirmation or a test that can safely run later must not stop unrelated, well-understood implementation work.
 
@@ -89,17 +89,25 @@ Before leaving the implementation phase, provide a concise handoff containing:
 
 If a confirmation changes the accepted scope or contract, update the plan and implement the affected work before verification. Do not treat a response to one question as approval for unrelated decisions.
 
-## 5. Resume and verify
+## 5. Sequentially verify the completed list
 
 After required confirmations are resolved:
 
-1. Reconcile the decisions with the current code and Git state.
-2. Complete implementation that depended on those decisions.
-3. Run the deferred focused tests and checks, then broader relevant verification.
-4. Fix failures and rerun affected checks.
-5. Review the final diff and report exact results.
+1. Reconcile decisions with the current code, work list, and Git state.
+2. Complete implementation of every in-scope item in the current list before starting formal item verification. An item blocked by a material unresolved decision is explicitly blocked; do not silently mark the list implementation-complete.
+3. Prepare the verification criteria and evidence expected for each item from its acceptance criteria, affected code paths, project policy, and risk.
+4. Verify items strictly in the declared list order. For each item:
+   - Run the applicable focused checks and inspect the evidence for that item.
+   - If a check fails or the acceptance criteria are not met, return the item to implementation, make the necessary revision, and rerun the affected checks.
+   - Keep the verification gate on the current item until it passes and the authorized reviewer/owner records approval.
+   - Only after that approval may formal verification move to the next item.
+5. After every item has passed its item-level gate, run the required batch-level regression and integration checks across the combined result.
+6. If batch-level checks reveal a regression, reopen and re-verify the affected item(s); do not invalidate unrelated approvals without evidence of impact.
+7. Review the final diff and report exact results.
 
-Follow [Testing and Verification Policy](../standards/testing-policy.md). A completed implementation batch is not automatically technically verified, accepted, merge-ready, or release-ready.
+This is a sequencing rule for formal verification, not a ban on engineering care during implementation. Static inspection and early diagnostic, design, security, or data-integrity checks may be performed sooner when needed to contain risk or resolve material uncertainty. Such early checks do not count as the item's formal verification approval.
+
+An item's technical verification approval is not automatically user/domain acceptance. Record Implementation, Verification, and Acceptance separately using the canonical work-status model. Follow [Testing and Verification Policy](../standards/testing-policy.md). A completed implementation list is not automatically technically verified, accepted, merge-ready, or release-ready.
 
 ## Relationship to canonical work status
 
