@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Add a provider-independent Engineering Evaluation Protocol for controlled comparisons of AI-assisted engineering workflows, models, agents, prompts, and tools, separating quality/safety guardrails from efficiency metrics and requiring reproducible scope and bounded resource use.
 - Extend Engineering Review and Repository Audit with an optional, evidence-based Technical Debt Review that validates shortcut triggers, distinguishes active debt from defects, and reuses the project's authoritative registry without requiring a separate ledger.
 - Add a provider-independent Engineering Review and Repository Audit workflow with evidence-verified findings, risk-based prioritization, explicit coverage limits, and read-only-by-default boundaries.
 - Refine implementation-first execution into list-level implementation followed by sequential item verification: revise and re-verify each item until approved before advancing, then run combined regression checks and reopen only impacted items.
