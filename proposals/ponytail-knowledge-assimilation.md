@@ -116,7 +116,7 @@ These may be useful in an execution framework, but they are not universal engine
 
 ## Validation and remaining work
 
-The P1, P2, and P3 documents have been reviewed for cross-references and indexed through the AES agent entry point and README. The changes are documentation-only; no automated test suite or representative-repository field evaluation is claimed by this integration.
+The P1 and P3 workflows are indexed through the AES agent entry point and README; P2 is available as an optional section within P1. The consolidated documents have been reviewed for their principal cross-references. The changes are documentation-only; no automated test suite or representative-repository field evaluation is claimed by this integration.
 
 Before claiming that the new procedures improve engineering outcomes, apply them to representative repositories and record usability, coverage gaps, false positives, and decision quality. Any later changes should be evidence-driven and remain within the existing AES policy hierarchy.
 
