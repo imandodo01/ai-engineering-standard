@@ -16,6 +16,8 @@ Provide one maintained source of engineering rules for AI assistants and coding 
 ## Policies
 - [Engineering principles](principles/engineering-principles.md)
 - [Development workflow](workflows/development-workflow.md)
+- [Engineering review and repository audit](workflows/engineering-review-and-repository-audit.md)
+- [Engineering evaluation protocol](workflows/engineering-evaluation-protocol.md)
 - [Lean Engineering Practices](standards/lean-engineering-practices.md)
 - [Implementation-first execution](workflows/implementation-first-execution.md)
 - [Dependency preparation and parallel implementation](workflows/dependency-preparation-and-parallel-implementation.md)
@@ -36,6 +38,7 @@ Provide one maintained source of engineering rules for AI assistants and coding 
 
 ## Design proposals
 - [Context Management and Scope Isolation](proposals/context-management-and-scope-isolation.md) — proposed architecture for layered context, explicit read/change/decision boundaries, traceable records, and provider-independent context delivery. This is a design proposal, not yet a mandatory operational policy.
+- [Ponytail Knowledge Assimilation](proposals/ponytail-knowledge-assimilation.md) — records the evidence-based mapping, adopted AES workflows, deliberate exclusions, and remaining validation needs.
 
 ## Templates
 - [Project compatibility matrix](templates/project-compatibility-matrix.md)
