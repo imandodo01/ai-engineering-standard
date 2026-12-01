@@ -8,7 +8,7 @@ Provide one maintained source of engineering rules for AI assistants and coding 
 ## Start here
 1. Read [AGENTS.md](AGENTS.md) before software engineering work.
 2. Classify the task by complexity, uncertainty, impact, and risk using the selector in [Development Workflow](workflows/development-workflow.md).
-3. Load only the policies and workflows applicable to that task, while retaining mandatory project and safety requirements.
+3. Load only the policies and workflows applicable to the task, while retaining mandatory project and safety requirements.
 4. Inspect the target repository and follow its established conventions.
 5. Treat project-local instructions as specialization, not permission to weaken safety or verification requirements.
 6. For resumed or transferred work, follow [Session Continuity and Recovery](workflows/session-continuity.md) and validate the latest checkpoint against the actual project state.
@@ -36,6 +36,7 @@ Provide one maintained source of engineering rules for AI assistants and coding 
 
 ## Design proposals
 - [Context Management and Scope Isolation](proposals/context-management-and-scope-isolation.md) — proposed architecture for layered context, explicit read/change/decision boundaries, traceable records, and provider-independent context delivery. This is a design proposal, not yet a mandatory operational policy.
+- [Ponytail Knowledge Assimilation](proposals/ponytail-knowledge-assimilation.md) — evidence-based mapping of selected Ponytail concepts to AES; recommendations only, not mandatory policy.
 
 ## Templates
 - [Project compatibility matrix](templates/project-compatibility-matrix.md)
