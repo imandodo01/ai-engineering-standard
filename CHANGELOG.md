@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Extend Engineering Review and Repository Audit with an optional, evidence-based Technical Debt Review that validates shortcut triggers, distinguishes active debt from defects, and reuses the project's authoritative registry without requiring a separate ledger.
 - Add a provider-independent Engineering Review and Repository Audit workflow with evidence-verified findings, risk-based prioritization, explicit coverage limits, and read-only-by-default boundaries.
 - Refine implementation-first execution into list-level implementation followed by sequential item verification: revise and re-verify each item until approved before advancing, then run combined regression checks and reopen only impacted items.
 - Consolidate task execution guidance with a risk- and complexity-based T1–T4 task selector, a canonical three-dimension work-status model, coherent implementation-batch sizing, clarified Requirements/Feature Registry ownership, explicit Definition of Done/stop conditions, and cross-policy integration governance.
