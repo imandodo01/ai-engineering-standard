@@ -17,6 +17,7 @@ Provide one maintained source of engineering rules for AI assistants and coding 
 - [Engineering principles](principles/engineering-principles.md)
 - [Development workflow](workflows/development-workflow.md)
 - [Engineering review and repository audit](workflows/engineering-review-and-repository-audit.md)
+- [Engineering evaluation protocol](workflows/engineering-evaluation-protocol.md)
 - [Lean Engineering Practices](standards/lean-engineering-practices.md)
 - [Implementation-first execution](workflows/implementation-first-execution.md)
 - [Dependency preparation and parallel implementation](workflows/dependency-preparation-and-parallel-implementation.md)
