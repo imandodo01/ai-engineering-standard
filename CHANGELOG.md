@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Consolidate the Ponytail knowledge-assimilation record with the P1 Engineering Review and Repository Audit, P2 optional Technical Debt Review, and P3 Engineering Evaluation Protocol work; document deliberate exclusions and outstanding field-validation needs.
 - Add a provider-independent Engineering Evaluation Protocol for controlled comparisons of AI-assisted engineering workflows, models, agents, prompts, and tools, separating quality/safety guardrails from efficiency metrics and requiring reproducible scope and bounded resource use.
 - Extend Engineering Review and Repository Audit with an optional, evidence-based Technical Debt Review that validates shortcut triggers, distinguishes active debt from defects, and reuses the project's authoritative registry without requiring a separate ledger.
 - Add a provider-independent Engineering Review and Repository Audit workflow with evidence-verified findings, risk-based prioritization, explicit coverage limits, and read-only-by-default boundaries.
