@@ -38,6 +38,7 @@ Provide one maintained source of engineering rules for AI assistants and coding 
 
 ## Design proposals
 - [Context Management and Scope Isolation](proposals/context-management-and-scope-isolation.md) — proposed architecture for layered context, explicit read/change/decision boundaries, traceable records, and provider-independent context delivery. This is a design proposal, not yet a mandatory operational policy.
+- [Ponytail Knowledge Assimilation](proposals/ponytail-knowledge-assimilation.md) — records the evidence-based mapping, adopted AES workflows, deliberate exclusions, and remaining validation needs.
 
 ## Templates
 - [Project compatibility matrix](templates/project-compatibility-matrix.md)
