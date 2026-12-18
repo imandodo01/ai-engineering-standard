@@ -159,7 +159,47 @@ A lightweight note in the project's existing issue, feature brief, work estimate
 
 Review this policy when a project introduces a new paid provider, recurring workload, expensive runner/resource, or materially different usage pattern.
 
-## 10. Agent requirements
+## 10. Efficient agent execution
+
+Reduce avoidable model, tool, and execution usage by eliminating repeated work and aimless activity. Optimize for **cost and effort per correctly completed task**, not minimum tokens or minimum tool calls in isolation.
+
+### 10.1 Establish a clear execution contract
+
+Before substantial work, identify the requested outcome, observable acceptance criteria, authorized change scope, material constraints, and required verification. Keep this contract concise and proportionate to task risk. Do not repeatedly re-plan or reopen settled decisions unless new evidence materially changes the approach.
+
+### 10.2 Reuse valid context and evidence
+
+- Read the mandatory entry point and only the policies triggered by the task; do not load every policy by default.
+- Inspect relevant source files, project instructions, and Git state before acting, but do not repeatedly inspect unchanged material without a reason.
+- Reuse findings, command results, diffs, and decisions already established in the current session or a verified checkpoint when their source revision and environment still match.
+- Refresh evidence when the underlying file, commit, branch, environment, dependency state, or relevant assumption has changed, or when the previous evidence is incomplete or unreliable.
+- Prefer targeted searches and bounded file ranges over broad repository dumps when they can answer the question.
+- Do not ask the user to repeat information already available and reliable. Ask only when a missing decision materially affects correctness, safety, scope, or authorization.
+
+### 10.3 Resolve uncertainty deliberately
+
+- Distinguish confirmed facts, assumptions, unknowns, conflicts, and decisions.
+- Investigate the uncertainty with the greatest impact on the task first. Use the smallest useful probe that can resolve it.
+- Do not explore speculative alternatives after evidence supports an adequate solution, unless comparison is requested or a material risk remains.
+- If the same operation or approach fails repeatedly without producing new diagnostic evidence, stop repeating it. Diagnose the cause, change the approach, or report the blocker and the specific information needed.
+- Do not silently convert an unknown into an assumption or present an assumption as a verified fact.
+
+### 10.4 Avoid redundant tool and verification activity
+
+- Use a tool, search, subagent, or parallel task only when it is expected to materially improve correctness, reduce meaningful elapsed time, or resolve a real dependency.
+- Avoid duplicate tool calls, overlapping subagents, repeated full-repository scans, and parallel work whose coordination or context cost exceeds its benefit.
+- Derive verification from acceptance criteria, changed paths, and risk. Run focused checks first; expand coverage only when required by policy, a failure, or a material regression risk.
+- After a change, rerun failed checks and checks affected by the correction. Do not rerun unrelated successful suites solely for reassurance unless the combined change or risk warrants it.
+- Never weaken mandatory verification, security controls, or acceptance criteria merely to reduce usage.
+
+### 10.5 Stop and report
+
+- Stop investigation when the required evidence is sufficient to make and execute a sound decision.
+- Stop implementation when the agreed scope and Definition of Done are satisfied. Do not add optional refactoring, speculative optimization, or another audit cycle without a material reason or user request.
+- Keep reports concise and evidence-based: summarize decisions, changes, checks, failures, blockers, and next actions. Do not repeat the full investigation narrative when a short result and durable reference are sufficient.
+- For recurring or comparable work, evaluate efficiency using available usage/cost data alongside completion quality, rework, verification outcomes, and elapsed time. Do not infer token counts or savings when the provider does not expose them.
+
+## 11. Agent requirements
 
 AI agents must:
 

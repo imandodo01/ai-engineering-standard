@@ -36,6 +36,14 @@ Use these operational states:
 | Warning | Context is becoming constrained, a long session is accumulating, or a handoff may soon be needed | Refresh the checkpoint before continuing substantial work; avoid starting large, nonessential tasks. |
 | Critical | The session is likely to end, context may be compacted, or the user requests a handoff | Stop optional work; write and verify a complete checkpoint; report the exact resume point. |
 
+### Reuse and refresh rules
+
+- Treat a verified checkpoint as a compact index of prior work, not as a substitute for current-state validation.
+- On resume, first compare the checkpoint's branch, commit, working-tree state, and source references with the actual project state. Reuse unchanged findings and decisions after that reconciliation.
+- Do not reread every previously inspected file or repeat completed diagnostics by default. Reopen only the sources needed to validate changed, stale, conflicting, or material assumptions.
+- Record important findings with their source path and relevant commit/version when practical, so a later session can tell whether the evidence is still current.
+- If the checkpoint is incomplete or conflicts with the repository, investigate only the discrepancy before expanding the inspection.
+
 If the interface does not expose context telemetry, infer only from observable signals (for example, an explicit limit warning or an imminent session switch). State uncertainty honestly. The assistant cannot guarantee detection of a hard cutoff, sudden crash, network failure, or provider-side termination.
 
 ## 3. Checkpoint content
@@ -73,7 +81,7 @@ At the start of a resumed or transferred session:
 3. Inspect the actual repository state: current branch, HEAD commit, working-tree status, staged and unstaged diff, untracked files, and relevant recent commits.
 4. Compare the actual state with the checkpoint. Identify stale information, missing files, new commits, changed branches, or work performed elsewhere.
 5. Re-read relevant source files and verify important assumptions and accepted decisions against current project evidence.
-6. Re-run only the checks needed to establish confidence in the current state; do not claim old test results verify newer code.
+6. Reuse prior verification evidence only when it is bound to the same relevant commit and environment. Re-run only checks invalidated by changed code, dependencies, configuration, environment, or an identified risk; do not claim old test results verify newer code.
 7. Resolve discrepancies before continuing. Preserve uncommitted user work; never reset, overwrite, clean, or discard it to make the checkpoint match.
 8. Confirm the current objective, remaining scope, blockers, approvals, and next action. Then continue from the verified state.
 
