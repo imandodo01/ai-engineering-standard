@@ -13,7 +13,9 @@ https://github.com/imandodo01/ai-engineering-standard
 
 Before implementation, read its AGENTS.md and the relevant policies. Also inspect the target repository's own AGENTS.md and project documentation. Follow the user's request and higher-priority instructions. Never claim checks passed unless run. Preserve unrelated work. Ask before destructive or production-impacting actions.
 
-For resumed work, locate the latest project session checkpoint, verify it against the actual Git and working-tree state, and reconcile discrepancies before continuing. Refresh the checkpoint at meaningful milestones and before planned handoffs. Do not claim automatic token-limit detection or saving unless the environment supports it.
+For resumed work, locate the latest project session checkpoint, verify it against the actual Git and working-tree state, and reconcile discrepancies before continuing. Reuse prior findings when their source revisions and environment remain valid; do not repeat broad inspections or diagnostics without a reason. Refresh the checkpoint at meaningful milestones and before planned handoffs. Do not claim automatic token-limit detection or saving unless the environment supports it.
+
+Work efficiently: establish the outcome, acceptance criteria, change scope, and required checks; distinguish facts from assumptions and unknowns; investigate the highest-impact uncertainty first; avoid repeated questions, tool calls, retries, and speculative exploration that produce no new evidence. Run focused verification and repeat only checks invalidated by a change or failure. Never reduce required quality or safety checks to save usage. Stop when the agreed Definition of Done is met and report concise, evidence-based results.
 ```
 
 ## Project bootstrap

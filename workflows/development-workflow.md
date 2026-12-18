@@ -2,7 +2,10 @@
 
 ## 1. Understand
 - Restate the goal internally; identify acceptance criteria, constraints, and out-of-scope areas.
-- Resolve only ambiguities that materially affect correctness, safety, or architecture.
+- Resolve only ambiguities that materially affect correctness, safety, scope, cost, or architecture.
+- Establish a concise execution contract for substantial work: outcome, acceptance criteria, authorized change scope, material constraints, and required verification. Do not repeatedly re-plan or reopen accepted decisions without new material evidence.
+- Separate confirmed facts, assumptions, unknowns, conflicts, and decisions. Investigate the highest-impact unknowns first; use bounded probes and stop speculative exploration once sufficient evidence supports a sound approach.
+- Reuse reliable findings and decisions already established in the session or a verified checkpoint. Do not repeat inspections, searches, questions, or diagnostics against unchanged sources without a concrete reason.
 - Distinguish facts from assumptions.
 - Apply [Context-Aware Interaction and Clarification](context-aware-interaction.md): use relevant established context, avoid repeat questions, group related decisions into coherent packages, and preserve explicit approval for consequential choices.
 - For new projects or material scope changes, apply [Requirements and Work Planning](../standards/requirements-and-work-planning.md): understand the desired outcome, capture requirements, identify features, record material ambiguities, and build a proportionate end-to-end work list.
@@ -38,6 +41,7 @@ Do not load every workflow by default. Apply a specialized workflow only when it
 - Read applicable agent/project instructions.
 - Inspect relevant code paths, data models, migrations, tests, dependencies, and Git status.
 - Identify existing conventions and likely regression surfaces.
+- Avoid redundant inspection: reuse evidence for unchanged files and revisions. Reinspect when the branch, commit, file, environment, dependency state, or relevant assumption has changed, or when prior evidence is incomplete or unreliable.
 - Inspect the project's compatibility matrix when one exists and the change touches supported runtimes, platforms, or dependency constraints. If no matrix exists and compatibility materially affects the change, record the support and tested environments in the project's documentation.
 - Preserve pre-existing user changes.
 
@@ -46,7 +50,8 @@ Do not load every workflow by default. Apply a specialized workflow only when it
 - For multi-step or risky work, outline a short implementation plan and key risks.
 - Choose the smallest coherent approach.
 - Before using paid or metered services, expensive runners/resources, or recurring automation, apply [Cost-Aware Automation and Resource Governance](../standards/cost-aware-resource-governance.md). Classify cost exposure, use existing budgets and safeguards, and obtain explicit approval when required.
-- Identify verification steps before coding.
+- Identify verification steps before coding. Select checks from acceptance criteria, changed paths, and risk; avoid running broad suites when focused checks provide adequate evidence.
+- Define what new information would justify repeating an investigation or command. If an approach fails repeatedly without new diagnostic evidence, stop the loop and diagnose or report the blocker rather than retrying unchanged.
 - When work contains multiple deliverables, map dependencies, shared-file/API/schema conflicts, and independent verification boundaries before deciding what can run concurrently.
 - Define development, CI, secondary-verification, and user-acceptance environment roles where work spans environments; use [Multi-Environment Development and Validation](multi-environment-development.md) and record the exact commit and environment for each result.
 - When runtime or dependency discovery could delay implementation, apply [Dependency Preparation and Parallel Implementation](dependency-preparation-and-parallel-implementation.md): classify dependency confidence, start environment preparation early, and proceed with independent implementation without waiting on non-blocking checks.
@@ -122,7 +127,7 @@ These are decision aids, not substitutes for project-specific mandatory gates. A
 - Isolate mutable test resources when checks run concurrently.
 - Verify on the oldest supported runtime/platform when compatibility risk is material; record exact versions and environment for each meaningful result.
 - After integration, run cross-workstream regression checks against the combined result.
-- Fix issues found and rerun affected checks.
+- Fix issues found and rerun the failed and affected checks. Do not repeat unrelated successful checks unless the correction, combined change, or risk invalidates their earlier result.
 - If execution is blocked, explain exactly what could not be verified and the residual risk.
 - When checks run in different environments, bind each result to the exact tested commit SHA and record relevant runtime/tool versions. Re-run affected checks when the branch advances.
 - Keep user acceptance distinct from implementation and technical verification; leave acceptance pending when the required owner has not yet validated the result.
